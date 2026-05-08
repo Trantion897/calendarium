@@ -260,6 +260,8 @@ export default class Import {
                 displayMoons: true,
                 incrementDay: false,
                 displayDayNumber: false,
+                lightLevels: [],
+                displayLightLevel: false
             };
 
             const dynamicData = {

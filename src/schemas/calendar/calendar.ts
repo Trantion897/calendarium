@@ -1,4 +1,5 @@
 import type { CalEventDate, CalEvent, CalEventCategory } from "../events";
+import type { LightLevel } from "./light-levels";
 import type { LocationData } from "./locations";
 import type { Moon } from "./moons";
 import type { Season, SeasonalData } from "./seasonal";
@@ -40,6 +41,10 @@ export type StaticCalendarData = {
     padMonths?: number;
     padDays?: number;
     dayDisplayCallback?: string;
+    // TODO: Populate dark, dim light, bright light by default
+    // TODO: Allow reordering
+    lightLevels?: LightLevel[]; 
+    displayLightLevel?: boolean;
 };
 
 /**

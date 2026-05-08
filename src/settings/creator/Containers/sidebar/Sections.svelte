@@ -19,6 +19,8 @@
                 return "calendar-range";
             case "Events":
                 return "calendar-clock";
+            case "Light levels":
+                return "sun-moon";
             case "Seasons & weather":
                 return "sun-snow";
             case "Locations":

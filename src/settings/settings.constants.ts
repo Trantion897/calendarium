@@ -48,6 +48,8 @@ export const DEFAULT_CALENDAR: PresetCalendar = {
         displayDayNumber: false,
         leapDays: [],
         eras: [],
+        lightLevels: [],
+        displayLightLevel: false
     },
     seasonal: copy(DEFAULT_SEASONAL_DATA),
     locations: {
