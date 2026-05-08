@@ -85,6 +85,7 @@ export class CreateMoonModal extends CalendariumModal {
             )
             .addText((t) => {
                 t.inputEl.setAttr("type", "number");
+                t.inputEl.setAttr("step", 0.1);
                 t.setValue(`${this.moon.cycle}`).onChange((v) => {
                     if (isNaN(Number(v))) return;
                     this.moon.cycle = Number(v);
@@ -95,6 +96,7 @@ export class CreateMoonModal extends CalendariumModal {
             .setDesc("Shift the starting moon phase by a number of days.")
             .addText((t) => {
                 t.inputEl.setAttr("type", "number");
+                t.inputEl.setAttr("step", 0.1);
                 t.setValue(`${this.moon.offset}`).onChange((v) => {
                     if (isNaN(Number(v))) return;
                     this.moon.offset = Number(v);
