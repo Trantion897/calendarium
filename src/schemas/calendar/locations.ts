@@ -4,6 +4,8 @@ export const NO_LOCATION = "NONE";
 export interface Location {
     id: string;
     name: string;
+    latitude?: number;
+    longitude?: number;
     seasons: Record<string, Weathered>;
 }
 
