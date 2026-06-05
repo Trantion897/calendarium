@@ -17,6 +17,7 @@ import type {
     Version,
 } from "src/@types";
 import {
+    DEFAULT_CALENDAR,
     DEFAULT_DATA,
     DEFAULT_SEASONAL_DATA,
     DEFAULT_WEATHER_DATA,
@@ -821,6 +822,10 @@ class SettingsServiceClass {
             }
             if (!("locations" in calendar)) {
                 (calendar as any).locations = { locations: [] };
+            }
+            if (!("solarDayHours" in calendar.static)) {
+                calendar.static.solarDayHours = DEFAULT_CALENDAR.static.solarDayHours;
+                dirty = true;
             }
         }
         return dirty;

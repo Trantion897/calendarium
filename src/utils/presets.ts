@@ -225,6 +225,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
             offset: 0,
             padDays: 2,
             padMonths: 2,
+            solarDayHours: 24,
         },
         seasonal: {
             seasons: [
@@ -792,6 +793,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                     isStartingEra: false,
                 },
             ],
+            solarDayHours: 24,
         },
         seasonal: {
             seasons: [],
@@ -1395,6 +1397,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                     isStartingEra: false,
                 },
             ],
+            solarDayHours: 24
         },
         seasonal: {
             seasons: [],
@@ -3158,6 +3161,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
             ],
             leapDays: [],
             eras: [],
+            solarDayHours: 24,
         },
         seasonal: {
             seasons: [],
@@ -3966,6 +3970,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                     isStartingEra: false,
                 },
             ],
+            solarDayHours: 24,
         },
 
         seasonal: {
@@ -4335,6 +4340,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                     isStartingEra: false,
                 },
             ],
+            solarDayHours: 24,
         },
         seasonal: {
             seasons: [],
@@ -5089,6 +5095,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                 },
             ],
             eras: [],
+            solarDayHours: 24,
         },
         seasonal: {
             seasons: [],

@@ -45,6 +45,7 @@ export type StaticCalendarData = {
     // TODO: Allow reordering
     lightLevels?: LightLevel[]; 
     displayLightLevel?: boolean;
+    solarDayHours?: number;
 };
 
 /**

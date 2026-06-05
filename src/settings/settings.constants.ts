@@ -50,7 +50,8 @@ export const DEFAULT_CALENDAR: PresetCalendar = {
         leapDays: [],
         eras: [],
         lightLevels: [],
-        displayLightLevel: false
+        displayLightLevel: false,
+        solarDayHours: 24,
     },
     seasonal: copy(DEFAULT_SEASONAL_DATA),
     locations: {
