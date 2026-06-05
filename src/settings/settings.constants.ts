@@ -8,6 +8,7 @@ import {
     type WeatherData,
 } from "../schemas/calendar/seasonal";
 import { getWeatherSeed } from "../utils/functions";
+import { DEFAULT_FORMAT, DEFAULT_TIME_FORMAT } from "src/utils/constants";
 
 export const PathSelections = {
     DEFAULT: "DEFAULT",
@@ -72,7 +73,8 @@ export const DEFAULT_DATA: CalendariumData = {
     calendars: [],
     configDirectory: null,
     dailyNotes: false,
-    dateFormat: "YYYY-MM-DD",
+    dateFormat: DEFAULT_FORMAT,
+    timeFormat: DEFAULT_TIME_FORMAT,
     defaultCalendar: null,
     eventPreview: false,
     exit: {

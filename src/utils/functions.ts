@@ -15,7 +15,7 @@ import type {
     EventLike,
     UndatedCalDate,
 } from "../@types";
-import { DEFAULT_FORMAT } from "./constants";
+import { DEFAULT_FORMAT, DEFAULT_TIME_FORMAT } from "./constants";
 import type { DateBit } from "src/events/event.helper";
 import { EventType } from "../events/event.types";
 import { UnitSystem } from "../schemas/calendar/seasonal";
@@ -257,7 +257,7 @@ export function dateString(
 export function timeString(
     timestamp: number,
     calendar: Calendar,
-    timeFormat: string
+    timeFormat?: string
 ) {
     if (timestamp < 0) {
         throw new Error('Timestamp must be positive')
@@ -266,6 +266,10 @@ export function timeString(
     const seconds:number = timestamp % 60;
     const minutes:number = ((timestamp - seconds) % 3600 / 60);
     const hours:number = (timestamp - seconds - (minutes * 60)) / 3600;
+
+    if (!timeFormat) { 
+        timeFormat = calendar.timeFormat || DEFAULT_TIME_FORMAT;
+    }
 
     let format = timeFormat
         .replace(/[Hh]{2}/g, "🂡") // All hours, padded
@@ -278,7 +282,6 @@ export function timeString(
         .replace(/[Gg]/g, "🂨") // Hours, max 12, padded
         .replace(/[Aa]/g, "🂩") // am/pm
 
-    // TODO: Use formatting
     const sec_str:string = String(seconds);
     const min_str:string = String(minutes);
     const hour_str:string = String(hours);

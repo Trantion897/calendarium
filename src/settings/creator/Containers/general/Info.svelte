@@ -5,7 +5,7 @@
     import ToggleComponent from "../../Settings/ToggleComponent.svelte";
     import Details from "../../Utilities/Details.svelte";
     import { DEFAULT_DATA } from "src/settings/settings.constants";
-    import { DEFAULT_FORMAT } from "src/utils/constants";
+    import { DEFAULT_FORMAT, DEFAULT_TIME_FORMAT } from "src/utils/constants";
 
     const calendar = getContext("store");
 
@@ -30,6 +30,25 @@
             });
             e.createSpan({
                 text: ".",
+            });
+        });
+
+    const descTimeFormat = () =>
+        createFragment((e) => {
+            e.createSpan({
+                text: "Times will be displayed using this format.",
+            });
+            e.createEl("br");
+            e.createSpan({
+                text: "h = hours; g = hours for 12 hour clock; m = minutes; s = seconds; a = am/pm.",
+            });
+            e.createEl("br");
+            e.createSpan({
+                text: "Double up characters for zero-padding, e.g. hh:mm:ss",
+            });
+            e.createEl("br");
+            e.createSpan({
+                text: "Time is used for weather & sunlight, not events.",
             });
         });
 </script>
@@ -77,6 +96,15 @@
             on:blur={(evt) => {
                 if (evt.detail === $calendar.dateFormat) return;
                 $calendar.dateFormat = evt.detail;
+            }}
+        />
+        <TextComponent
+            name={"Display time format"}
+            desc={descTimeFormat()}
+            value={$calendar.timeFormat ?? DEFAULT_TIME_FORMAT}
+            on:blur={(evt) => {
+                if (evt.detail === $calendar.timeFormat) return;
+                $calendar.timeFormat = evt.detail;
             }}
         />
         <ToggleComponent

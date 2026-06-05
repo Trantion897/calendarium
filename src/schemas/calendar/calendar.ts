@@ -67,6 +67,7 @@ type BaseCalendar = {
     supportInlineEvents: boolean;
     inlineEventTag?: string | null;
     dateFormat?: string;
+    timeFormat?: string;
     showIntercalarySeparately: boolean;
 };
 

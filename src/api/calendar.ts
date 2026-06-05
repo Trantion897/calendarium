@@ -3,7 +3,7 @@ import type { Calendar, CalDate, CalEvent } from "src/@types";
 import { CalEventHelper } from "src/events/event.helper";
 import type { Season } from "src/schemas/calendar/seasonal";
 import type { CalendarStore } from "src/stores/calendar.store";
-import { compareEvents, dateString, sortEventList } from "src/utils/functions";
+import { compareEvents, dateString, sortEventList, timeString } from "src/utils/functions";
 import { get } from "svelte/store";
 
 export class CalendarAPI {
@@ -118,6 +118,27 @@ export class CalendarAPI {
      */
     toDisplayDate(date: CalDate, end?: CalDate | null, dateFormat?: string): string {
         return dateString(date, this.#object, end, dateFormat);
+    }
+
+    /**
+     * Return a display string for a time.
+     *
+     * Use the following in your formatting string:
+     *
+     * - `h` - hours
+     * - `g` - hours for 12-hour clock
+     * - `m` - minutes
+     * - `s` - seconds
+     * - `a` - am/pm
+     * 
+     * Use two characters for h, g, m, s to zero-pad them
+     *
+     * @param {number} timestamp Timestamp in seconds
+     * @param {string} timeFormat Optional time format string (uses calendar default time format if not specified)
+     * @returns formatted string
+     */
+    toDisplayTime(timestamp: number, timeFormat?: string): string {
+        return timeString(timestamp, this.#object, timeFormat);
     }
 
     //TODO: Implement

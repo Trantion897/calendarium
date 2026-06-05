@@ -91,5 +91,26 @@ describe('timeString formatting', () => {
         ["hh!mm.ss->a", 28901, "08!01.41->am"],
     ])('formatting: %s, %i', (timeFormat:string, ts:number, expected:string) => {
         expect(timeString(ts, GREGORIAN, timeFormat)).toBe(expected);
+    });
+
+
+
+    test.each([
+        ["h:mm:ss", 28901, "8:01:41"],
+        ["hh:mm:ssa", 28901, "08:01:41am"],
+        ["g:mm:ss a", 28901, "8:01:41 am"],
+        ["h:mm:ss", 35999, "9:59:59"],
+        ["hh:mm:ss", 35999, "09:59:59"],
+        ["h:mm:ss", 36000, "10:00:00"],
+        ["hh:mm:ss", 36000, "10:00:00"],
+        ["h:mm:ss", 72101, "20:01:41"],
+        ["g:mm:ss a", 72101, "8:01:41 pm"],
+        ["hh!mm.ss->a", 28901, "08!01.41->am"],
+    ])('calendar time format: %s, %i', (timeFormat:string, ts:number, expected:string) => {
+        const calendar = PRESET_CALENDARS.find(
+            (p) => p.name == "Gregorian Calendar"
+        );
+        calendar.timeFormat = timeFormat
+        expect(timeString(ts, GREGORIAN)).toBe(expected);
     })
 });
