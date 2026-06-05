@@ -257,7 +257,7 @@ export function dateString(
 export function timeString(
     timestamp: number,
     calendar: Calendar,
-    timeFormat?: string
+    timeFormat: string
 ) {
     if (timestamp < 0) {
         throw new Error('Timestamp must be positive')
@@ -267,12 +267,33 @@ export function timeString(
     const minutes:number = ((timestamp - seconds) % 3600 / 60);
     const hours:number = (timestamp - seconds - (minutes * 60)) / 3600;
 
-    // TODO: Use formatting
-    const sec_str:string = String(seconds).padStart(2, "0");
-    const min_str:string = String(minutes).padStart(2, "0");
-    const hour_str:string = String(hours).padStart(2, "0");
+    let format = timeFormat
+        .replace(/[Hh]{2}/g, "🂡") // All hours, padded
+        .replace(/[Hh]/g, "🂢") // All hours, no pad
+        .replace(/[Mm]{2}/g, "🂣") // Minutes, padded
+        .replace(/[Mm]/g, "🂤") // Minutes, no pad
+        .replace(/[Ss]{2}/g, "🂥") // Seconds, padded
+        .replace(/[Ss]/g, "🂦") // Seconds, no pad
+        .replace(/[Gg]{2}/g, "🂧") // Hours, max 12, padded
+        .replace(/[Gg]/g, "🂨") // Hours, max 12, padded
+        .replace(/[Aa]/g, "🂩") // am/pm
 
-    return hour_str + ":" + min_str + ":" + sec_str;
+    // TODO: Use formatting
+    const sec_str:string = String(seconds);
+    const min_str:string = String(minutes);
+    const hour_str:string = String(hours);
+    const us_hour_str:string = String(hours % 12 === 0 ? 12 : hours % 12)
+
+    return format
+        .replace("🂡", hour_str.padStart(2, "0"))
+        .replace("🂢", hour_str)
+        .replace("🂣", min_str.padStart(2, "0"))
+        .replace("🂤", min_str)
+        .replace("🂥", sec_str.padStart(2, "0"))
+        .replace("🂦", sec_str)
+        .replace("🂧", us_hour_str.padStart(2, "0"))
+        .replace("🂨", us_hour_str)
+        .replace("🂩", (hours >= 12 ? "pm" : "am"));
 }
 
 function format(
