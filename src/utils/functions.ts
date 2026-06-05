@@ -248,6 +248,33 @@ export function dateString(
     return `${startD} of every month`;
 }
 
+/**
+ * Parse a timestamp to a display format
+ * @param timestamp Timestamp in seconds from midnight
+ * @param calendar 
+ * @param timeFormat 
+ */
+export function timeString(
+    timestamp: number,
+    calendar: Calendar,
+    timeFormat?: string
+) {
+    if (timestamp < 0) {
+        throw new Error('Timestamp must be positive')
+    }
+
+    const seconds:number = timestamp % 60;
+    const minutes:number = ((timestamp - seconds) % 3600 / 60);
+    const hours:number = (timestamp - seconds - (minutes * 60)) / 3600;
+
+    // TODO: Use formatting
+    const sec_str:string = String(seconds).padStart(2, "0");
+    const min_str:string = String(minutes).padStart(2, "0");
+    const hour_str:string = String(hours).padStart(2, "0");
+
+    return hour_str + ":" + min_str + ":" + sec_str;
+}
+
 function format(
     calendar: Calendar,
     dateFormat: string,
