@@ -226,6 +226,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
             padDays: 2,
             padMonths: 2,
             solarDayHours: 24,
+            axialTiltDegrees: 23.44,
         },
         seasonal: {
             seasons: [

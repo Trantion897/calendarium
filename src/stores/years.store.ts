@@ -17,11 +17,24 @@ export class YearStoreCache {
         }
         return this.cache.get(year)!;
     }
+    /**
+     * Number of days between the given date and the beginning of time
+     * @param date 
+     * @returns 
+     */
     daysBefore(date: CalDate): number {
         const year = this.getYearFromCache(date.year);
         const yearDaysBefore = get(year.daysBefore);
+        return yearDaysBefore + this.dayOfYear(date);
+    }
+    /**
+     * Number of days between the given date and the start of the year
+     * @param date 
+     */
+    dayOfYear(date: CalDate): number {
+        const year = this.getYearFromCache(date.year);
         const month = year.getMonthFromCache(date.month);
-        return yearDaysBefore + get(month.daysBefore) + date.day - 1;
+        return get(month.daysBefore) + date.day - 1;
     }
     daysBetween(start: CalDate, end: CalDate): number {
         //start

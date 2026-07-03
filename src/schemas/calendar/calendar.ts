@@ -46,6 +46,7 @@ export type StaticCalendarData = {
     lightLevels?: LightLevel[]; 
     displayLightLevel?: boolean;
     solarDayHours?: number;
+    axialTiltDegrees?: number;
 };
 
 /**

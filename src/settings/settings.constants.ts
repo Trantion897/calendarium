@@ -52,6 +52,7 @@ export const DEFAULT_CALENDAR: PresetCalendar = {
         lightLevels: [],
         displayLightLevel: false,
         solarDayHours: 24,
+        axialTiltDegrees: 23.44,
     },
     seasonal: copy(DEFAULT_SEASONAL_DATA),
     locations: {

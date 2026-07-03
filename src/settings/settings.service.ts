@@ -827,6 +827,10 @@ class SettingsServiceClass {
                 calendar.static.solarDayHours = DEFAULT_CALENDAR.static.solarDayHours;
                 dirty = true;
             }
+            if (!("axialTiltDegrees" in calendar.static)) {
+                calendar.static.axialTiltDegrees = DEFAULT_CALENDAR.static.axialTiltDegrees;
+                dirty = true;
+            }
         }
         return dirty;
     }

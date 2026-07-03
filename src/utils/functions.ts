@@ -282,7 +282,7 @@ export function timeString(
         .replace(/[Gg]/g, "🂨") // Hours, max 12, padded
         .replace(/[Aa]/g, "🂩") // am/pm
 
-    const sec_str:string = String(seconds);
+    const sec_str:string = String(Math.round(seconds));
     const min_str:string = String(minutes);
     const hour_str:string = String(hours);
     const us_hour_str:string = String(hours % 12 === 0 ? 12 : hours % 12)
