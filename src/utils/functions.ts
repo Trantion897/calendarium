@@ -278,15 +278,15 @@ export function timeString(
     }
 
     let format = timeFormat
-        .replace(/[Hh]{2}/g, "🂡") // All hours, padded
-        .replace(/[Hh]/g, "🂢") // All hours, no pad
-        .replace(/[Mm]{2}/g, "🂣") // Minutes, padded
-        .replace(/[Mm]/g, "🂤") // Minutes, no pad
-        .replace(/[Ss]{2}/g, "🂥") // Seconds, padded
-        .replace(/[Ss]/g, "🂦") // Seconds, no pad
-        .replace(/[Gg]{2}/g, "🂧") // Hours, max 12, padded
-        .replace(/[Gg]/g, "🂨") // Hours, max 12, padded
-        .replace(/[Aa]/g, "🂩") // am/pm
+        .replace(/%{[Hh]{2}}/g, "🂡") // All hours, padded
+        .replace(/%{[Hh]}/g, "🂢") // All hours, no pad
+        .replace(/%{[Mm]{2}}/g, "🂣") // Minutes, padded
+        .replace(/%{[Mm]}/g, "🂤") // Minutes, no pad
+        .replace(/%{[Ss]{2}}/g, "🂥") // Seconds, padded
+        .replace(/%{[Ss]}/g, "🂦") // Seconds, no pad
+        .replace(/%{[Gg]{2}}/g, "🂧") // Hours, max 12, padded
+        .replace(/%{[Gg]}/g, "🂨") // Hours, max 12, padded
+        .replace(/%{[Aa]}/g, "🂩") // am/pm
 
     const sec_str:string = String(Math.round(seconds));
     const min_str:string = String(minutes);

@@ -15,18 +15,18 @@
     $: currentLocation = ephemeral.currentLocation;
     $: sunState = $store.sunStore.getSunStateForDate($today, currentLocation);
 
-    function displayTime(timestamp: number | undefined): string {
+    function displayTime(timestamp: number | undefined, format?: string): string {
         if (timestamp === undefined) {
             return "Not today";
         } else {
-            return timeString(timestamp, get(calendar));
+            return timeString(timestamp, get(calendar), format);
         }
     }
 
     function timeBetween(start: number | undefined, end: number | undefined): string {
         // TODO: This defaults to all day, but it might be a polar night
         const timeDiff = (end ?? $staticData.sun?.solarDayHours ?? 1) - (start ?? 0)
-        return displayTime(timeDiff);
+        return displayTime(timeDiff, "%{h}h%{mm}m");
     }
     
 </script>
