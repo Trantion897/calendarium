@@ -8,7 +8,7 @@ import {
     type WeatherData,
 } from "../schemas/calendar/seasonal";
 import { getWeatherSeed } from "../utils/functions";
-import { DEFAULT_FORMAT, DEFAULT_TIME_FORMAT } from "src/utils/constants";
+import { DEFAULT_FORMAT, DEFAULT_TIME_FORMAT } from "../utils/constants";
 
 export const PathSelections = {
     DEFAULT: "DEFAULT",

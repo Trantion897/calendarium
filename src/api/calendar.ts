@@ -125,13 +125,14 @@ export class CalendarAPI {
      *
      * Use the following in your formatting string:
      *
-     * - `h` - hours
-     * - `g` - hours for 12-hour clock
-     * - `m` - minutes
-     * - `s` - seconds
-     * - `a` - am/pm
+     * - `%h` - hours
+     * - `%g` - hours for 12-hour clock
+     * - `%m` - minutes
+     * - `%s` - seconds
+     * - `%a` - am/pm
      * 
-     * Use two characters for h, g, m, s to zero-pad them
+     * Use two characters wrapped in braces for h, g, m, s to zero-pad them, 
+     * e.g. %{hh}:%{mm}
      *
      * @param {number} timestamp Timestamp in seconds
      * @param {string} timeFormat Optional time format string (uses calendar default time format if not specified)

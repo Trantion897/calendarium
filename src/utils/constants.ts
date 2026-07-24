@@ -2,7 +2,7 @@ import type { Phase } from "src/schemas/calendar/moons";
 
 export const DEFAULT_FORMAT = "YYYY-MM-DD";
 
-export const DEFAULT_TIME_FORMAT = "%hh:%mm";
+export const DEFAULT_TIME_FORMAT = "%{hh}:%{mm}";
 
 export const DEFAULT_CATEGORY_COLOR = "#808080";
 

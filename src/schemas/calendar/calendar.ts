@@ -41,8 +41,6 @@ export type StaticCalendarData = {
     padMonths?: number;
     padDays?: number;
     dayDisplayCallback?: string;
-    // TODO: Populate dark, dim light, bright light by default
-    // TODO: Allow reordering
     lightLevels?: LightLevel[]; 
     displayLightLevel?: boolean;
     sun?: {

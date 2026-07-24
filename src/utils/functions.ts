@@ -287,7 +287,7 @@ export function timeString(
         .replace(/%{[Gg]{2}}/g, "🂧") // Hours, max 12, padded
         .replace(/%{[Gg]}/g, "🂨") // Hours, max 12, padded
         .replace(/%{[Aa]}/g, "🂩") // am/pm
-
+    
     const sec_str:string = String(Math.round(seconds));
     const min_str:string = String(minutes);
     const hour_str:string = String(hours);
@@ -302,7 +302,7 @@ export function timeString(
         .replace("🂦", sec_str)
         .replace("🂧", us_hour_str.padStart(2, "0"))
         .replace("🂨", us_hour_str)
-        .replace("🂩", (hours >= 12 ? "pm" : "am"));
+        .replace("🂩", (hours >= 12 || hours <= -12 ? "pm" : "am"));
 }
 
 function format(

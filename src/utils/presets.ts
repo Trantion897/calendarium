@@ -1,7 +1,7 @@
 import type { PresetCalendar } from "src/@types";
 import { EventType } from "../events/event.types";
 import { UnitSystem } from "../schemas/calendar/seasonal";
-import { DEFAULT_CALENDAR } from "src/settings/settings.constants";
+import { DEFAULT_CALENDAR } from "../settings/settings.constants";
 
 export const PRESET_CALENDARS: PresetCalendar[] = [
     {

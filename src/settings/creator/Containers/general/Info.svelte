@@ -40,11 +40,11 @@
             });
             e.createEl("br");
             e.createSpan({
-                text: "h = hours; g = hours for 12 hour clock; m = minutes; s = seconds; a = am/pm.",
+                text: "%h = hours; %g = hours for 12 hour clock; %m = minutes; %s = seconds; %a = am/pm.",
             });
             e.createEl("br");
             e.createSpan({
-                text: "Double up characters for zero-padding, e.g. hh:mm:ss",
+                text: "Double up characters with braces for zero-padding, e.g. %{hh}:%{mm}:%{ss}",
             });
             e.createEl("br");
             e.createSpan({
