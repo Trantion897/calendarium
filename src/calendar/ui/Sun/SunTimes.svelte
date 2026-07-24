@@ -32,7 +32,7 @@
 </script>
 
 <div class="sunlight">
-    <div class="dawn dim-light" use:setNodeIcon={"sun-dim"} title="Dim light before dawn">
+    <div class="dawn dim-light" use:setNodeIcon={"sun-moon"} title="Dim light before dawn">
         <span class="label">Dim light before dawn</span>
         <span class="time">{timeBetween($sunState?.dim_light_dawn, $sunState?.bright_light_dawn)}</span>
     </div>
@@ -48,7 +48,7 @@
         <span class="label">Bright light from sunset to dusk</span>
         <span class="time">{timeBetween($sunState?.sunset, $sunState?.bright_light_dusk)}</span>
     </div>
-    <div class="dusk dim-light" use:setNodeIcon={"sun-dim"} title="Dim light after dusk">
+    <div class="dusk dim-light" use:setNodeIcon={"sun-moon"} title="Dim light after dusk">
         <span class="label">Dim light after dusk</span>
         <span class="time">{timeBetween($sunState?.bright_light_dusk, $sunState?.dim_light_dusk)}</span>
     </div>
@@ -57,8 +57,6 @@
 <style>
     .sunlight {
         display:flex;
-        border: 1px solid #ccc;
-        border-radius: 3px;
         justify-content: space-between;
     }
 
