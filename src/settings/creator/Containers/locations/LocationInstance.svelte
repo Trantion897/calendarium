@@ -8,8 +8,8 @@
 <div class="location">
     <SettingItem>
         <div slot="name">
-            <span class="season-name">{item.name}
-                {#if item.latitude && item.longitude} ({item.latitude}, {item.longitude}){/if}
+            <span class="location-name">{item.name}
+                {#if item.latitude !== undefined && item.longitude !== undefined} ({item.latitude}, {item.longitude}){/if}
             </span>
         </div>
     </SettingItem>

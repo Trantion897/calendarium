@@ -34,16 +34,16 @@ export class LocationModal extends CanceableCalendariumModal<Location> {
         new Setting(this.contentEl).setName("Latitude").addText((t) => {
             t.inputEl.setAttr("type", "number");
             t.inputEl.setAttr("step", 0.1);
-            t.setValue(this.item.latitude ? String(this.item.latitude) : "").onChange(
-                (v) => (this.item.latitude = (v == "" ? undefined : (Number(v))))
+            t.setValue(this.item.latitude !== undefined ? String(this.item.latitude) : "")
+                .onChange((v) => (this.item.latitude = (v == "" ? undefined : (Number(v))))
             );
         });
 
         new Setting(this.contentEl).setName("Longitude").addText((t) => {
             t.inputEl.setAttr("type", "number");
             t.inputEl.setAttr("step", 0.1);
-            t.setValue(this.item.longitude ? String(this.item.longitude) : "").onChange(
-                (v) => (this.item.longitude = (v == "" ? undefined : (Number(v))))
+            t.setValue(this.item.longitude !== undefined ? String(this.item.longitude) : "")
+                .onChange((v) => (this.item.longitude = (v == "" ? undefined : (Number(v))))
             );
         });
 
