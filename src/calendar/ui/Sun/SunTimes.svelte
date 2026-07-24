@@ -32,21 +32,43 @@
 </script>
 
 <div class="sunlight">
-    <div style="flex: 1;">
-        <div class="dawn dim-light" use:setNodeIcon={"sun-dim"}>
-            Dim light pre-dawn: {timeBetween($sunState?.dim_light_dawn, $sunState?.bright_light_dawn)}
-        </div>
-        <div class="dawn bright-light" use:setNodeIcon={"sunrise"}>
-            Bright light dawn: {timeBetween($sunState?.bright_light_dawn, $sunState?.sunrise)}
-        </div>
-        <div class="daylight" use:setNodeIcon={"sun"}>
-            Daylight: {timeBetween($sunState?.sunrise, $sunState?.sunset)}
-        </div>
-        <div class="dusk bright-light" use:setNodeIcon={"sunset"}>
-            Bright light dusk: {timeBetween($sunState?.sunset, $sunState?.bright_light_dusk)}
-        </div>
-        <div class="dusk dim-light" use:setNodeIcon={"sun-dim"}>
-            Dim light post-dusk: {timeBetween($sunState?.bright_light_dusk, $sunState?.dim_light_dusk)}
-        </div>
+    <div class="dawn dim-light" use:setNodeIcon={"sun-dim"} title="Dim light before dawn">
+        <span class="label">Dim light before dawn</span>
+        <span class="time">{timeBetween($sunState?.dim_light_dawn, $sunState?.bright_light_dawn)}</span>
+    </div>
+    <div class="dawn bright-light" use:setNodeIcon={"sunrise"} title="Bright light from dawn until sunrise">
+        <span class="label">Bright light from dawn until sunrise</span>
+        <span class="time">{timeBetween($sunState?.bright_light_dawn, $sunState?.sunrise)}</span>
+    </div>
+    <div class="daylight" use:setNodeIcon={"sun"} title="Daylight from sunrise to sunset">
+        <span class="label">Daylight</span>
+        <span class="time">{timeBetween($sunState?.sunrise, $sunState?.sunset)}</span>
+    </div>
+    <div class="dusk bright-light" use:setNodeIcon={"sunset"} title="Bright light from sunset to dusk">
+        <span class="label">Bright light from sunset to dusk</span>
+        <span class="time">{timeBetween($sunState?.sunset, $sunState?.bright_light_dusk)}</span>
+    </div>
+    <div class="dusk dim-light" use:setNodeIcon={"sun-dim"} title="Dim light after dusk">
+        <span class="label">Dim light after dusk</span>
+        <span class="time">{timeBetween($sunState?.bright_light_dusk, $sunState?.dim_light_dusk)}</span>
     </div>
 </div>
+
+<style>
+    .sunlight {
+        display:flex;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        justify-content: space-between;
+    }
+
+    .sunlight div {
+        padding:3px;
+        text-wrap: nowrap;
+    }
+    
+    .sunlight div span {
+        float: right;
+        margin-left: 2px;
+    }
+</style>
