@@ -14,7 +14,6 @@
     import Sidebar from "./Containers/sidebar/Sidebar.svelte";
     import Seasonal from "./Containers/seasonal/Seasonal.svelte";
     import Locations from "./Containers/locations/Locations.svelte";
-    import LightLevels from "./Containers/light-levels/LightLevels.svelte";
 
     const mobile = Platform.isMobile;
 
@@ -43,9 +42,6 @@
             {/if}
             {#if $selected === "Eras"}
                 <Eras />
-            {/if}
-            {#if $selected === "Light levels"}
-                <LightLevels />
             {/if}
             {#if $selected === "Seasons & weather"}
                 <Seasonal />

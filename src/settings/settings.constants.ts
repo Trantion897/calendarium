@@ -49,8 +49,6 @@ export const DEFAULT_CALENDAR: PresetCalendar = {
         displayDayNumber: false,
         leapDays: [],
         eras: [],
-        lightLevels: [],
-        displayLightLevel: false,
         sun: {
             solarDayHours: 24,
             axialTiltDegrees: 23.44,

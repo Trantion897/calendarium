@@ -35,7 +35,6 @@ import {
     type Season,
 } from "src/schemas/calendar/seasonal";
 import { NO_LOCATION, type Location } from "src/schemas/calendar/locations";
-import type { LightLevel } from "src/schemas/calendar/light-levels";
 
 function padMonth(months: Month[]) {
     return (months.length + "").length;
@@ -126,8 +125,6 @@ function createCreatorStore(plugin: Calendarium, existing: Calendar) {
     const displayMoons = derived(staticStore, (data) => data.displayMoons);
     const leapDayStore = derived(staticStore, (data) => data.leapDays);
     const eraStore = derived(staticStore, (data) => data.eras);
-    const lightLevelStore = derived(staticStore, (data) => data.lightLevels);
-    const displayLightLevel = derived(staticStore, (data) => data.displayLightLevel);
     const sunStore = derived(staticStore, (data) => data.sun);
 
     /** Seasons */
@@ -768,59 +765,6 @@ function createCreatorStore(plugin: Calendarium, existing: Calendar) {
                     );
                     return data;
                 }),
-        },
-        lightLevelStore: {
-            subscribe: lightLevelStore.subscribe,
-            set: (lightLevels: LightLevel[]) =>
-                update((data) => {
-                    data.static.lightLevels = [...lightLevels];
-                    return data;
-                }),
-            add: (lightLevel: LightLevel) =>
-                update((data) => {
-                    if (!data.static.lightLevels) {
-                        data.static.lightLevels = [];
-                    }
-                    data.static.lightLevels.push({ ...lightLevel });
-                    return data;
-                }),
-            update: (id: string, lightLevel: LightLevel) =>
-                update((data) => {
-                    if (!data.static.lightLevels) {
-                        data.static.lightLevels = [];
-                    }
-
-                    const index = data.static.lightLevels.findIndex(
-                        (e) => e.id === id
-                    );
-
-                    if (index < 0) {
-                        data.static.lightLevels.push({ ...lightLevel });
-                    } else {
-                        data.static.lightLevels.splice(index, 1, { ...lightLevel });
-                    }
-                    return data;
-                }),
-            delete: (id: string) =>
-                update((data) => {
-                    if (!data.static.lightLevels) {
-                        return data;
-                    }
-
-                    data.static.lightLevels = data.static.lightLevels.filter(
-                        (l) => l.id !== id
-                    );
-                    return data;
-                })
-        },
-        displayLightLevel: {
-            subscribe: displayLightLevel.subscribe,
-            set: (val: boolean) => {
-                update((data) => {
-                    data.static.displayLightLevel = val;
-                    return data;
-                });
-            },
         },
         sunStore: {
             subscribe: sunStore.subscribe,

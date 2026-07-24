@@ -2,7 +2,6 @@ export const SettingsSections = [
     "General",
     "Dates",
     "Eras",
-    "Light levels",
     "Seasons & weather",
     "Locations",
     "Celestial bodies",

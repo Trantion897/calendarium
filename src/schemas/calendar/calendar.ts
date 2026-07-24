@@ -1,5 +1,4 @@
 import type { CalEventDate, CalEvent, CalEventCategory } from "../events";
-import type { LightLevel } from "./light-levels";
 import type { LocationData } from "./locations";
 import type { Moon } from "./moons";
 import type { Season, SeasonalData } from "./seasonal";
@@ -41,8 +40,6 @@ export type StaticCalendarData = {
     padMonths?: number;
     padDays?: number;
     dayDisplayCallback?: string;
-    lightLevels?: LightLevel[]; 
-    displayLightLevel?: boolean;
     sun?: {
         solarDayHours?: number;
         axialTiltDegrees?: number;
