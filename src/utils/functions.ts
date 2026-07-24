@@ -259,8 +259,10 @@ export function timeString(
     calendar: Calendar,
     timeFormat?: string
 ) {
+    let negative = false;
     if (timestamp < 0) {
-        throw new Error('Timestamp must be positive')
+        negative = true;
+        timestamp *= -1;
     }
 
     const seconds:number = timestamp % 60;
@@ -269,6 +271,10 @@ export function timeString(
 
     if (!timeFormat) { 
         timeFormat = calendar.timeFormat || DEFAULT_TIME_FORMAT;
+    }
+
+    if (negative) {
+        timeFormat = "- " + timeFormat;
     }
 
     let format = timeFormat

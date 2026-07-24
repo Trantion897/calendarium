@@ -45,8 +45,12 @@ export type StaticCalendarData = {
     // TODO: Allow reordering
     lightLevels?: LightLevel[]; 
     displayLightLevel?: boolean;
-    solarDayHours?: number;
-    axialTiltDegrees?: number;
+    sun?: {
+        solarDayHours?: number;
+        axialTiltDegrees?: number;
+        brightLightAngle?: number;
+        dimLightAngle?: number;
+    }
 };
 
 /**

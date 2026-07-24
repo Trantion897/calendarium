@@ -823,13 +823,9 @@ class SettingsServiceClass {
             if (!("locations" in calendar)) {
                 (calendar as any).locations = { locations: [] };
             }
-            if (!("solarDayHours" in calendar.static)) {
-                calendar.static.solarDayHours = DEFAULT_CALENDAR.static.solarDayHours;
-                dirty = true;
-            }
-            if (!("axialTiltDegrees" in calendar.static)) {
-                calendar.static.axialTiltDegrees = DEFAULT_CALENDAR.static.axialTiltDegrees;
-                dirty = true;
+            if (!("sun" in calendar.static)) {
+                calendar.static.sun = DEFAULT_CALENDAR.static.sun;
+                dirty = true;                
             }
         }
         return dirty;

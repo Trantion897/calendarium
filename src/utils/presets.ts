@@ -1,6 +1,7 @@
 import type { PresetCalendar } from "src/@types";
 import { EventType } from "../events/event.types";
 import { UnitSystem } from "../schemas/calendar/seasonal";
+import { DEFAULT_CALENDAR } from "src/settings/settings.constants";
 
 export const PRESET_CALENDARS: PresetCalendar[] = [
     {
@@ -225,8 +226,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
             offset: 0,
             padDays: 2,
             padMonths: 2,
-            solarDayHours: 24,
-            axialTiltDegrees: 23.44,
+            sun: DEFAULT_CALENDAR.static.sun
         },
         seasonal: {
             seasons: [
@@ -794,7 +794,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                     isStartingEra: false,
                 },
             ],
-            solarDayHours: 24,
+            sun: DEFAULT_CALENDAR.static.sun
         },
         seasonal: {
             seasons: [],
@@ -1398,7 +1398,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                     isStartingEra: false,
                 },
             ],
-            solarDayHours: 24
+            sun: DEFAULT_CALENDAR.static.sun
         },
         seasonal: {
             seasons: [],
@@ -3162,7 +3162,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
             ],
             leapDays: [],
             eras: [],
-            solarDayHours: 24,
+            sun: DEFAULT_CALENDAR.static.sun
         },
         seasonal: {
             seasons: [],
@@ -3971,7 +3971,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                     isStartingEra: false,
                 },
             ],
-            solarDayHours: 24,
+            sun: DEFAULT_CALENDAR.static.sun
         },
 
         seasonal: {
@@ -4341,7 +4341,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                     isStartingEra: false,
                 },
             ],
-            solarDayHours: 24,
+            sun: DEFAULT_CALENDAR.static.sun
         },
         seasonal: {
             seasons: [],
@@ -5096,7 +5096,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                 },
             ],
             eras: [],
-            solarDayHours: 24,
+            sun: DEFAULT_CALENDAR.static.sun
         },
         seasonal: {
             seasons: [],

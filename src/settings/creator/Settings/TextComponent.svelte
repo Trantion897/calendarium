@@ -9,6 +9,9 @@
     export let type = "text";
     export let desc: string | DocumentFragment | null = null;
     export let placeholder = name;
+    export let min: string|number|null = null;
+    export let max: string|number|null = null;
+    export let step: string|number|null = null;
 
     const dispatch = createEventDispatcher<{ change: T; blur: T }>();
     const descEl = (node: HTMLElement) => {
@@ -51,6 +54,9 @@
                         {placeholder}
                         class:warn
                         bind:value
+                        min={min}
+                        max={max}
+                        step={step}
                         on:input={() => dispatch("change", value)}
                         on:blur={() => {
                             dispatch("blur", value);

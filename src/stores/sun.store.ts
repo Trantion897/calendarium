@@ -27,14 +27,12 @@ export class SunStore {
             ],
             ([location, data]) => {
                 return {
-                    astronomical_dawn: this.getTimestampOfSolarAltitude(date, location, -18, false, data),
-                    nautical_dawn: this.getTimestampOfSolarAltitude(date, location, -12, false, data),
-                    civil_dawn: this.getTimestampOfSolarAltitude(date, location, -6, false, data),
+                    dim_light_dawn: this.getTimestampOfSolarAltitude(date, location, data.sun?.dimLightAngle || 0, false, data),
+                    bright_light_dawn: this.getTimestampOfSolarAltitude(date, location, data.sun?.brightLightAngle || 0, false, data),
                     sunrise: this.getTimestampOfSolarAltitude(date, location, 0, false, data),
                     sunset: this.getTimestampOfSolarAltitude(date, location, 0, true, data),
-                    civil_dusk: this.getTimestampOfSolarAltitude(date, location, -6, true, data),
-                    nautical_dusk: this.getTimestampOfSolarAltitude(date, location, -12, true, data),
-                    astronomical_dusk: this.getTimestampOfSolarAltitude(date, location, -18, true, data),
+                    bright_light_dusk: this.getTimestampOfSolarAltitude(date, location, data.sun?.brightLightAngle || 0, true, data),
+                    dim_light_dusk: this.getTimestampOfSolarAltitude(date, location, data.sun?.dimLightAngle || 0, true, data),
                 }
             }
         )
@@ -43,8 +41,8 @@ export class SunStore {
     private getSolarDeclination(date: CalDate, timestamp: number, config: StaticCalendarData): number {
         // Uses approximation for ecliptic longitude based on Earth with a circular orbit
         // Source: https://en.wikipedia.org/wiki/Position_of_the_Sun#Declination_of_the_Sun
-        const axial_tilt:number = config.axialTiltDegrees || DEFAULT_CALENDAR.static.axialTiltDegrees || 0;
-        const solar_day_hours = config.solarDayHours || DEFAULT_CALENDAR.static.solarDayHours || 1;
+        const axial_tilt:number = config.sun?.axialTiltDegrees || DEFAULT_CALENDAR.static.sun?.axialTiltDegrees || 0;
+        const solar_day_hours = config.sun?.solarDayHours || DEFAULT_CALENDAR.static.sun?.solarDayHours || 1;
         const solar_day_seconds = solar_day_hours * 3600;
         // Day of the year, including time of day as fractional units
         const day_of_year = 
@@ -74,7 +72,7 @@ export class SunStore {
      */
     getTimestampOfSolarAltitude(date: CalDate, location: Location | null, solar_altitude: number, afternoon: boolean, data: StaticCalendarData): number {
         console.log("Calculating solar altitude", date, solar_altitude, afternoon);
-        const solar_day_hours = data.solarDayHours || DEFAULT_CALENDAR.static.solarDayHours || 1;
+        const solar_day_hours = data.sun?.solarDayHours || DEFAULT_CALENDAR.static.sun?.solarDayHours || 1;
         console.log("solar_day_hours", solar_day_hours);
 
         // Quick approximation of solar declination at noon on the current day

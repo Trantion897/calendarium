@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { setNodeIcon } from "@javalent/utilities";
     import { getTypedContext } from "src/calendar/view.utils";
     import type { CalDate } from "src/schemas";
     import { timeString } from "src/utils/functions";
@@ -24,22 +25,28 @@
 
     function timeBetween(start: number | undefined, end: number | undefined): string {
         // TODO: This defaults to all day, but it might be a polar night
-        const timeDiff = (end ?? $staticData.solarDayHours ?? 1) - (start ?? 0)
+        const timeDiff = (end ?? $staticData.sun?.solarDayHours ?? 1) - (start ?? 0)
         return displayTime(timeDiff);
     }
     
 </script>
 
-<ul>
-    <li>Astronomical dawn: {displayTime($sunState?.astronomical_dawn)}</li>
-    <li>Nautical dawn: {displayTime($sunState?.nautical_dawn)}</li>
-    <li>Civil dawn: {displayTime($sunState?.civil_dawn)}</li>
-    <li>Sunrise: {displayTime($sunState?.sunrise)}</li>
-    <li>Sunset: {displayTime($sunState?.sunset)}</li>
-    <li>Civil dusk: {displayTime($sunState?.civil_dusk)}</li>
-    <li>Nautical dusk: {displayTime($sunState?.nautical_dusk)}</li>
-    <li>Astronomical dusk: {displayTime($sunState?.astronomical_dusk)}</li>
-    <li>Day length: {timeBetween($sunState?.sunrise, $sunState?.sunset)}</li>
-    <li>Bright light: {timeBetween($sunState?.civil_dawn, $sunState?.civil_dusk)}</li>
-    <li>Low-light: {timeBetween($sunState?.nautical_dawn, $sunState?.nautical_dusk)}</li>
-</ul>
+<div class="sunlight">
+    <div style="flex: 1;">
+        <div class="dawn dim-light" use:setNodeIcon={"sun-dim"}>
+            Dim light pre-dawn: {timeBetween($sunState?.dim_light_dawn, $sunState?.bright_light_dawn)}
+        </div>
+        <div class="dawn bright-light" use:setNodeIcon={"sunrise"}>
+            Bright light dawn: {timeBetween($sunState?.bright_light_dawn, $sunState?.sunrise)}
+        </div>
+        <div class="daylight" use:setNodeIcon={"sun"}>
+            Daylight: {timeBetween($sunState?.sunrise, $sunState?.sunset)}
+        </div>
+        <div class="dusk bright-light" use:setNodeIcon={"sunset"}>
+            Bright light dusk: {timeBetween($sunState?.sunset, $sunState?.bright_light_dusk)}
+        </div>
+        <div class="dusk dim-light" use:setNodeIcon={"sun-dim"}>
+            Dim light post-dusk: {timeBetween($sunState?.bright_light_dusk, $sunState?.dim_light_dusk)}
+        </div>
+    </div>
+</div>
