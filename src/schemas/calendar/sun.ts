@@ -5,5 +5,7 @@ export type SunState = {
     sunrise: number,
     sunset: number,
     bright_light_dusk: number,
-    dim_light_dusk: number
+    dim_light_dusk: number,
+    solar_noon_altitude: number,
+    solar_midnight_altitude: number,
 };

@@ -6,6 +6,7 @@ import type { CalDate, StaticCalendarData } from "src/schemas";
 import type { StaticStore } from "./calendar.store";
 import { DEFAULT_CALENDAR } from "src/settings/settings.constants";
 import { type Location } from "src/schemas/calendar/locations";
+import { dateString } from "src/utils/functions";
 
 
 export class SunStore {
@@ -33,6 +34,8 @@ export class SunStore {
                     sunset: this.getTimestampOfSolarAltitude(date, location, 0, true, data),
                     bright_light_dusk: this.getTimestampOfSolarAltitude(date, location, data.sun?.brightLightAngle || 0, true, data),
                     dim_light_dusk: this.getTimestampOfSolarAltitude(date, location, data.sun?.dimLightAngle || 0, true, data),
+                    solar_noon_altitude: this.getSolarAltitudeAtTimestamp(date, location, (this.solarDayHours(data)/2), data),
+                    solar_midnight_altitude: this.getSolarAltitudeAtTimestamp(date, location, 0, data),
                 }
             }
         )
@@ -49,7 +52,7 @@ export class SunStore {
             this.yearCalculator.dayOfYear(date) +
             timestamp/solar_day_seconds;
 
-        return rad2deg(Math.asin(
+        const decl = rad2deg(Math.asin(
             Math.sin(deg2rad(axial_tilt * -1)) * 
             Math.cos(
                 deg2rad(
@@ -59,7 +62,34 @@ export class SunStore {
                 )
             )
         ));
+
+        console.log(`Solar declination for ${day_of_year}: `, decl);
+        return decl;
         
+    }
+
+    private solarDayHours(data: StaticCalendarData): number {
+        return data.sun?.solarDayHours || DEFAULT_CALENDAR.static.sun?.solarDayHours || 1;
+    }
+
+    getSolarAltitudeAtNoon(date: CalDate, location: Location | null, data:StaticCalendarData): number {
+        return this.getSolarAltitudeAtTimestamp(date, location, this.solarDayHours(data)/2, data);
+    }
+
+    getSolarAltitudeAtMidnight(date: CalDate, location: Location | null, data:StaticCalendarData): number {
+        return this.getSolarAltitudeAtTimestamp(date, location, 0, data);
+    }
+
+    getSolarAltitudeAtTimestamp(date: CalDate, location: Location | null, timestamp: number, data:StaticCalendarData): number {
+        const solar_day_hours = this.solarDayHours(data);
+        const hours_after_noon = timestamp / 3600 - (solar_day_hours/2);
+        const hour_angle = hours_after_noon/solar_day_hours * Math.PI*2;
+        const latitude = deg2rad(location?.latitude ?? 0);
+        const solar_declination = deg2rad(this.getSolarDeclination(date, solar_day_hours/2*3600, data));
+
+        const solar_altitude = Math.sin(latitude) * Math.sin(solar_declination) + 
+                               Math.cos(latitude) * Math.cos(solar_declination) * Math.cos(hour_angle);
+        return solar_altitude;
     }
 
     /**
@@ -72,7 +102,7 @@ export class SunStore {
      */
     getTimestampOfSolarAltitude(date: CalDate, location: Location | null, solar_altitude: number, afternoon: boolean, data: StaticCalendarData): number {
         console.log("Calculating solar altitude", date, solar_altitude, afternoon);
-        const solar_day_hours = data.sun?.solarDayHours || DEFAULT_CALENDAR.static.sun?.solarDayHours || 1;
+        const solar_day_hours = this.solarDayHours(data);
         console.log("solar_day_hours", solar_day_hours);
 
         // Quick approximation of solar declination at noon on the current day
