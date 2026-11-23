@@ -21,6 +21,7 @@ import type { MoonState } from "src/schemas/calendar/moons";
 import { SettingsService } from "src/settings/settings.service";
 import { SeasonCache } from "./cache/season-cache";
 import { WeatherStore } from "./weather.store";
+import { SunStore } from "./sun.store";
 
 export type CalendarStore = ReturnType<typeof createCalendarStore>;
 
@@ -56,6 +57,11 @@ export function createCalendarStore(calendar: Calendar, plugin: Calendarium) {
     );
     const moonCache = new MoonCache(moonStates, yearCalculator);
     const seasonCache = new SeasonCache(staticStore.seasons, yearCalculator);
+
+    const sunStore = new SunStore(
+        yearCalculator,
+        staticStore
+    );
 
     const weatherStore = new WeatherStore(
         staticStore.seasonal,
@@ -144,6 +150,7 @@ export function createCalendarStore(calendar: Calendar, plugin: Calendarium) {
         }, */
 
         moonCache,
+        sunStore,
         seasonCache,
         weatherStore,
         locationStore,

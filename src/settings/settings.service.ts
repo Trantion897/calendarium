@@ -17,6 +17,7 @@ import type {
     Version,
 } from "src/@types";
 import {
+    DEFAULT_CALENDAR,
     DEFAULT_DATA,
     DEFAULT_SEASONAL_DATA,
     DEFAULT_WEATHER_DATA,
@@ -34,6 +35,7 @@ import {
 } from "./settings.utils";
 import { CHECK, LOADING } from "src/utils/icons";
 import { EventType } from "src/events/event.types";
+import { DEFAULT_TIME_FORMAT } from "src/utils/constants";
 
 const SPLITTER = "--- BEGIN DATA ---";
 type CalendarID = string;
@@ -821,6 +823,13 @@ class SettingsServiceClass {
             }
             if (!("locations" in calendar)) {
                 (calendar as any).locations = { locations: [] };
+            }
+            if (!("sun" in calendar.static)) {
+                calendar.static.sun = DEFAULT_CALENDAR.static.sun;
+                dirty = true;                
+            }
+            if (!("timeFormat" in calendar)) {
+                calendar.timeFormat = DEFAULT_TIME_FORMAT;
             }
         }
         return dirty;

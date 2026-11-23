@@ -15,7 +15,7 @@ import type {
     EventLike,
     UndatedCalDate,
 } from "../@types";
-import { DEFAULT_FORMAT } from "./constants";
+import { DEFAULT_FORMAT, DEFAULT_TIME_FORMAT } from "./constants";
 import type { DateBit } from "src/events/event.helper";
 import { EventType } from "../events/event.types";
 import { UnitSystem } from "../schemas/calendar/seasonal";
@@ -246,6 +246,63 @@ export function dateString(
         return `${startM} ${startD} of every year`;
     }
     return `${startD} of every month`;
+}
+
+/**
+ * Parse a timestamp to a display format
+ * @param timestamp Timestamp in seconds from midnight
+ * @param calendar 
+ * @param timeFormat 
+ */
+export function timeString(
+    timestamp: number,
+    calendar: Calendar,
+    timeFormat?: string
+) {
+    let negative = false;
+    if (timestamp < 0) {
+        negative = true;
+        timestamp *= -1;
+    }
+
+    const seconds:number = timestamp % 60;
+    const minutes:number = ((timestamp - seconds) % 3600 / 60);
+    const hours:number = (timestamp - seconds - (minutes * 60)) / 3600;
+
+    if (!timeFormat) { 
+        timeFormat = calendar.timeFormat || DEFAULT_TIME_FORMAT;
+    }
+
+    if (negative) {
+        timeFormat = "- " + timeFormat;
+    }
+
+    let format = timeFormat
+        .replace(/%{[Hh]{2}}/g, "🂡") // All hours, padded
+        .replace(/%{[Hh]}/g, "🂢") // All hours, no pad
+        .replace(/%{[Mm]{2}}/g, "🂣") // Minutes, padded
+        .replace(/%{[Mm]}/g, "🂤") // Minutes, no pad
+        .replace(/%{[Ss]{2}}/g, "🂥") // Seconds, padded
+        .replace(/%{[Ss]}/g, "🂦") // Seconds, no pad
+        .replace(/%{[Gg]{2}}/g, "🂧") // Hours, max 12, padded
+        .replace(/%{[Gg]}/g, "🂨") // Hours, max 12, padded
+        .replace(/%{[Aa]}/g, "🂩") // am/pm
+    
+    const sec_str:string = String(Math.round(seconds));
+    const min_str:string = String(minutes);
+    const hour_str:string = String(hours);
+    const us_hour_str:string = String(hours % 12 === 0 ? 12 : hours % 12)
+
+    return format
+        .replace("🂡", hour_str.padStart(2, "0"))
+        .replace("🂢", hour_str)
+        .replace("🂣", min_str.padStart(2, "0"))
+        .replace("🂤", min_str)
+        .replace("🂥", sec_str.padStart(2, "0"))
+        .replace("🂦", sec_str)
+        .replace("🂧", us_hour_str.padStart(2, "0"))
+        .replace("🂨", us_hour_str)
+        .replace("🂩", (hours >= 12 || hours <= -12 ? "pm" : "am"));
 }
 
 function format(

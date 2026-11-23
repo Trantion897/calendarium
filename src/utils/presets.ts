@@ -1,6 +1,7 @@
 import type { PresetCalendar } from "src/@types";
 import { EventType } from "../events/event.types";
 import { UnitSystem } from "../schemas/calendar/seasonal";
+import { DEFAULT_CALENDAR } from "../settings/settings.constants";
 
 export const PRESET_CALENDARS: PresetCalendar[] = [
     {
@@ -225,6 +226,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
             offset: 0,
             padDays: 2,
             padMonths: 2,
+            sun: DEFAULT_CALENDAR.static.sun
         },
         seasonal: {
             seasons: [
@@ -792,6 +794,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                     isStartingEra: false,
                 },
             ],
+            sun: DEFAULT_CALENDAR.static.sun
         },
         seasonal: {
             seasons: [],
@@ -1395,6 +1398,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                     isStartingEra: false,
                 },
             ],
+            sun: DEFAULT_CALENDAR.static.sun
         },
         seasonal: {
             seasons: [],
@@ -3158,6 +3162,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
             ],
             leapDays: [],
             eras: [],
+            sun: DEFAULT_CALENDAR.static.sun
         },
         seasonal: {
             seasons: [],
@@ -3966,6 +3971,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                     isStartingEra: false,
                 },
             ],
+            sun: DEFAULT_CALENDAR.static.sun
         },
 
         seasonal: {
@@ -4335,6 +4341,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                     isStartingEra: false,
                 },
             ],
+            sun: DEFAULT_CALENDAR.static.sun
         },
         seasonal: {
             seasons: [],
@@ -5089,6 +5096,7 @@ export const PRESET_CALENDARS: PresetCalendar[] = [
                 },
             ],
             eras: [],
+            sun: DEFAULT_CALENDAR.static.sun
         },
         seasonal: {
             seasons: [],

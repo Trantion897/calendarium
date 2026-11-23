@@ -8,6 +8,7 @@ import {
     type WeatherData,
 } from "../schemas/calendar/seasonal";
 import { getWeatherSeed } from "../utils/functions";
+import { DEFAULT_FORMAT, DEFAULT_TIME_FORMAT } from "../utils/constants";
 
 export const PathSelections = {
     DEFAULT: "DEFAULT",
@@ -48,6 +49,13 @@ export const DEFAULT_CALENDAR: PresetCalendar = {
         displayDayNumber: false,
         leapDays: [],
         eras: [],
+        sun: {
+            solarDayHours: 24,
+            axialTiltDegrees: 23.44,
+            brightLightAngle: -6,
+            dimLightAngle: -12,
+        }
+        
     },
     seasonal: copy(DEFAULT_SEASONAL_DATA),
     locations: {
@@ -70,7 +78,8 @@ export const DEFAULT_DATA: CalendariumData = {
     calendars: [],
     configDirectory: null,
     dailyNotes: false,
-    dateFormat: "YYYY-MM-DD",
+    dateFormat: DEFAULT_FORMAT,
+    timeFormat: DEFAULT_TIME_FORMAT,
     defaultCalendar: null,
     eventPreview: false,
     exit: {

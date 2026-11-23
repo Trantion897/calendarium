@@ -11,6 +11,7 @@
     import { derived, get } from "svelte/store";
     import Weather from "src/calendar/ui/Weather/Weather.svelte";
     import MoonUI from "src/calendar/ui/Moons/Moon.svelte";
+    import SunTimes from "src/calendar/ui/Sun/SunTimes.svelte";
 
 
     const store = getTypedContext("store");
@@ -95,6 +96,9 @@
     </div>
 
     <div class="context">
+        <div class="sun-container">
+            <SunTimes today={viewing} />
+        </div>
         {#if $displayMoons}
             <div class="moon-container">
                 {#each $moons as moon}

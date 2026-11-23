@@ -36,7 +36,7 @@ export class AgendaView extends ItemView {
                     this.calendar = this.plugin.defaultCalendar?.id;
                 }
                 this.store = this.plugin.getStore(this.calendar);
-                this.ui.$set({ store: this.store });
+                this.ui?.$set({ store: this.store });
             })
         );
     }

@@ -125,6 +125,7 @@ function createCreatorStore(plugin: Calendarium, existing: Calendar) {
     const displayMoons = derived(staticStore, (data) => data.displayMoons);
     const leapDayStore = derived(staticStore, (data) => data.leapDays);
     const eraStore = derived(staticStore, (data) => data.eras);
+    const sunStore = derived(staticStore, (data) => data.sun);
 
     /** Seasons */
     const seasonStore = derived(store, (data) => data.seasonal.seasons);
@@ -760,6 +761,40 @@ function createCreatorStore(plugin: Calendarium, existing: Calendar) {
             delete: (id: string) =>
                 update((data) => {
                     data.static.leapDays = data.static.leapDays.filter(
+                        (c) => c.id !== id
+                    );
+                    return data;
+                }),
+        },
+        sunStore: {
+            subscribe: sunStore.subscribe,
+            set: (moons: Moon[]) =>
+                update((data) => {
+                    data.static.moons = [...moons];
+                    return data;
+                }),
+            add: (moon: Moon) =>
+                update((data) => {
+                    data.static.moons.push({ ...moon });
+                    return data;
+                }),
+            update: (id: string, moon: Moon) =>
+                update((data) => {
+                    const index = data.static.moons.findIndex(
+                        (e) => e.id === id
+                    );
+
+                    if (index < 0) {
+                        data.static.moons.push({ ...moon });
+                    } else {
+                        data.static.moons.splice(index, 1, { ...moon });
+                    }
+
+                    return data;
+                }),
+            delete: (id: string) =>
+                update((data) => {
+                    data.static.moons = data.static.moons.filter(
                         (c) => c.id !== id
                     );
                     return data;

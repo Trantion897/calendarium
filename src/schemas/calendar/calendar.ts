@@ -40,6 +40,12 @@ export type StaticCalendarData = {
     padMonths?: number;
     padDays?: number;
     dayDisplayCallback?: string;
+    sun?: {
+        solarDayHours?: number;
+        axialTiltDegrees?: number;
+        brightLightAngle?: number;
+        dimLightAngle?: number;
+    }
 };
 
 /**
@@ -62,6 +68,7 @@ type BaseCalendar = {
     supportInlineEvents: boolean;
     inlineEventTag?: string | null;
     dateFormat?: string;
+    timeFormat?: string;
     showIntercalarySeparately: boolean;
 };
 

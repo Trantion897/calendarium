@@ -21,6 +21,7 @@ export type CalendariumData = {
     configDirectory?: string | null;
     dailyNotes: boolean;
     dateFormat: string;
+    timeFormat: string;
     debug: boolean;
     defaultCalendar: string | null;
     eventFrontmatter: boolean;
